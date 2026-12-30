@@ -1,0 +1,8 @@
+# Persistance : nombre d'items avant/après suppression du pod Postgres
+14
+pod "postgres-5bd875b6c6-f56gn" deleted from db namespace
+Waiting for deployment "postgres" rollout to finish: 0 of 1 updated replicas are available...
+deployment "postgres" successfully rolled out
+pod/backend-db949cd76-cj769 condition met
+pod/backend-db949cd76-cj769 condition met
+14

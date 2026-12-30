@@ -1,0 +1,43 @@
+NAMESPACE       NAME                                                     READY   STATUS      RESTARTS        AGE
+cert-manager    cert-manager-6fdc8fd6dd-xxs8w                            1/1     Running     0               2m59s
+cert-manager    cert-manager-cainjector-694d8fbcf6-64fjs                 1/1     Running     0               2m59s
+cert-manager    cert-manager-webhook-d6465bf95-bhh7r                     1/1     Running     0               2m59s
+db              postgres-5bd875b6c6-f56gn                                1/1     Running     0               67s
+ingress-nginx   ingress-nginx-admission-create-xz2kb                     0/1     Completed   0               7m
+ingress-nginx   ingress-nginx-admission-patch-6xj7q                      0/1     Completed   1 (6m36s ago)   7m
+ingress-nginx   ingress-nginx-controller-d7cd8c989-m7r6p                 1/1     Running     0               6m59s
+kube-system     coredns-559f6c778d-lwrjr                                 1/1     Running     0               6m59s
+kube-system     coredns-559f6c778d-mrt7d                                 1/1     Running     0               6m59s
+kube-system     etcd-examen                                              1/1     Running     0               7m7s
+kube-system     kindnet-c6jw6                                            1/1     Running     0               6m59s
+kube-system     kube-apiserver-examen                                    1/1     Running     0               7m6s
+kube-system     kube-controller-manager-examen                           1/1     Running     0               7m6s
+kube-system     kube-proxy-jnj7m                                         1/1     Running     0               6m59s
+kube-system     kube-scheduler-examen                                    1/1     Running     0               7m6s
+kube-system     sealed-secrets-controller-7b58c5948-5g4nr                1/1     Running     0               5m53s
+kube-system     storage-provisioner                                      1/1     Running     0               7m5s
+logging         fluent-bit-8fr2l                                         1/1     Running     0               5m9s
+logging         opensearch-cluster-master-0                              1/1     Running     0               5m9s
+logging         opensearch-dashboards-6d6cdfc868-h4rwj                   1/1     Running     0               5m9s
+monitoring      alertmanager-prometheus-kube-prometheus-alertmanager-0   2/2     Running     0               3m39s
+monitoring      prometheus-grafana-69dd75944b-g642f                      3/3     Running     0               3m55s
+monitoring      prometheus-kube-prometheus-operator-5d56bcf5dd-g9cnz     1/1     Running     0               3m55s
+monitoring      prometheus-kube-state-metrics-6bb4657944-5vmbj           1/1     Running     0               3m55s
+monitoring      prometheus-prometheus-kube-prometheus-prometheus-0       2/2     Running     0               3m39s
+monitoring      prometheus-prometheus-node-exporter-hhwhv                1/1     Running     0               3m55s
+todolist        backend-db949cd76-cj769                                  1/1     Running     0               5m25s
+todolist        frontend-5c557c77d6-5j4vj                                1/1     Running     0               5m25s
+todolist        test-pod-1798668145                                      1/1     Running     0               64s
+vault           vault-0                                                  1/1     Running     0               110s
+
+NAME         DESIRED   CURRENT   READY   UP-TO-DATE   AVAILABLE   NODE SELECTOR   AGE
+fluent-bit   1         1         1       1            1           <none>          5m9s
+
+NAME                 	NAMESPACE   	STATUS  	CHART                        
+cert-manager         	cert-manager	deployed	cert-manager-v1.22.0         
+fluent-bit           	logging     	deployed	fluent-bit-0.59.1            
+opensearch           	logging     	deployed	opensearch-3.11.0            
+opensearch-dashboards	logging     	deployed	opensearch-dashboards-3.10.0 
+prometheus           	monitoring  	deployed	kube-prometheus-stack-96.11.1
+sealed-secrets       	kube-system 	deployed	sealed-secrets-2.22.0        
+vault                	vault       	deployed	vault-0.35.0                 

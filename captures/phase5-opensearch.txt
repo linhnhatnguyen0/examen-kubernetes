@@ -1,0 +1,29 @@
+health status index               uuid                   pri rep docs.count docs.deleted store.size pri.store.size
+yellow open   todolist-2026.12.30 JtkmKqIxQr2_q3MfOBe5gg   1   1        491            0    313.8kb        313.8kb
+[
+  {
+    "conteneur": "backend",
+    "docs": 290,
+    "pods": [
+      "backend-db949cd76-cj769"
+    ],
+    "statuts": {
+      "200": 251,
+      "201": 14,
+      "500": 5,
+      "503": 5
+    }
+  },
+  {
+    "conteneur": "frontend",
+    "docs": 213,
+    "pods": [
+      "frontend-5c557c77d6-5j4vj"
+    ],
+    "statuts": {
+      "200": 207,
+      "201": 2,
+      "404": 2
+    }
+  }
+]

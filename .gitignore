@@ -40,3 +40,7 @@ Thumbs.db
 # Kubernetes manifests (générés par les élèves)
 kubernetes/
 
+
+# Clé de déchiffrement Sealed Secrets : à transmettre hors Git
+sealed-secrets-key*.yaml
+.private/

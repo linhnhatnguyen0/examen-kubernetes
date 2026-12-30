@@ -1,0 +1,17 @@
+# Découvrir ServiceMonitors et PrometheusRules de tous les namespaces, sans label "release"
+prometheus:
+  prometheusSpec:
+    serviceMonitorSelectorNilUsesHelmValues: false
+    ruleSelectorNilUsesHelmValues: false
+    retention: 24h
+    resources:
+      requests: {cpu: 100m, memory: 400Mi}
+      limits: {memory: 1Gi}
+grafana:
+  resources:
+    requests: {cpu: 50m, memory: 128Mi}
+# Composants non joignables par Prometheus sur Minikube (écoutent sur 127.0.0.1)
+kubeControllerManager: {enabled: false}
+kubeScheduler: {enabled: false}
+kubeEtcd: {enabled: false}
+kubeProxy: {enabled: false}

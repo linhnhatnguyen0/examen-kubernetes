@@ -1,0 +1,6 @@
+# Base arrêtée (deploy/postgres à 0 réplica)
+NAME                        READY   STATUS    RESTARTS   AGE
+backend-db949cd76-cj769     0/1     Running   0          4m18s
+frontend-5c557c77d6-5j4vj   1/1     Running   0          4m18s
+/health 200 {"status":"healthy","service":"tp-kubernetes-backend"}
+/ready 503 {"detail":"Database not available"}

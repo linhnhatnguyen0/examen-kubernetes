@@ -1,0 +1,63 @@
+# Bonus : certificat signé par la PKI de Vault. cert-manager s'authentifie avec un
+# jeton court du ServiceAccount vault-issuer (auth Kubernetes), sans token statique.
+apiVersion: v1
+kind: ServiceAccount
+metadata:
+  name: vault-issuer
+  namespace: todolist
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: Role
+metadata:
+  name: vault-issuer-token
+  namespace: todolist
+rules:
+  - apiGroups: [""]
+    resources: ["serviceaccounts/token"]
+    resourceNames: ["vault-issuer"]
+    verbs: ["create"]
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: RoleBinding
+metadata:
+  name: vault-issuer-token
+  namespace: todolist
+subjects:
+  - kind: ServiceAccount
+    name: cert-manager
+    namespace: cert-manager
+roleRef:
+  apiGroup: rbac.authorization.k8s.io
+  kind: Role
+  name: vault-issuer-token
+---
+apiVersion: cert-manager.io/v1
+kind: Issuer
+metadata:
+  name: vault-issuer
+  namespace: todolist
+spec:
+  vault:
+    server: http://vault.vault.svc.cluster.local:8200
+    path: pki/sign/app-localhost
+    auth:
+      kubernetes:
+        role: cert-manager
+        mountPath: /v1/auth/kubernetes
+        serviceAccountRef:
+          name: vault-issuer
+---
+apiVersion: cert-manager.io/v1
+kind: Certificate
+metadata:
+  name: app-localhost-vault-tls
+  namespace: todolist
+spec:
+  secretName: app-localhost-vault-tls
+  commonName: app.localhost
+  dnsNames: ["app.localhost"]
+  duration: 72h
+  renewBefore: 24h
+  issuerRef:
+    name: vault-issuer
+    kind: Issuer

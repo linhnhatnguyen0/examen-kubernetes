@@ -1,0 +1,60 @@
+Path               Type              Accessor                   Description
+----               ----              --------                   -----------
+agent-registry/    agent_registry    agent-registry_e6a37b76    agent registry
+cubbyhole/         cubbyhole         cubbyhole_718c2100         per-token private secret storage
+database/          database          database_49a2724a          n/a
+identity/          identity          identity_e95ee8bd          identity store
+pki/               pki               pki_72d3ad5a               n/a
+secret/            kv                kv_ce59d413                key/value secret storage
+sys/               system            system_1d87f5a9            system endpoints used for control, policy and debugging
+Path           Type          Accessor                    Description                Version
+----           ----          --------                    -----------                -------
+kubernetes/    kubernetes    auth_kubernetes_5cf72302    n/a                        n/a
+token/         token         auth_token_8749cd2a         token based credentials    n/a
+
+# Rôle ro (base de données)
+Key                      Value
+---                      -----
+creation_statements      [CREATE ROLE "{{name}}" WITH LOGIN PASSWORD '{{password}}' VALID UNTIL '{{expiration}}';
+GRANT CONNECT ON DATABASE tpkubernetes TO "{{name}}";
+GRANT USAGE ON SCHEMA public TO "{{name}}";
+GRANT SELECT ON ALL TABLES IN SCHEMA public TO "{{name}}";
+ALTER DEFAULT PRIVILEGES IN SCHEMA public
+GRANT SELECT ON TABLES TO "{{name}}";]
+credential_type          password
+db_name                  postgres
+default_ttl              1h
+max_ttl                  24h
+renew_statements         []
+revocation_statements    [ALTER DEFAULT PRIVILEGES IN SCHEMA public REVOKE SELECT ON TABLES FROM "{{name}}";
+REVOKE ALL PRIVILEGES ON ALL TABLES IN SCHEMA public FROM "{{name}}";
+REVOKE USAGE ON SCHEMA public FROM "{{name}}";
+REVOKE CONNECT ON DATABASE tpkubernetes FROM "{{name}}";
+DROP ROLE IF EXISTS "{{name}}";]
+rollback_statements      [DROP ROLE IF EXISTS "{{name}}";]
+
+# Rôle Kubernetes todolist
+Key                                         Value
+---                                         -----
+alias_metadata                              map[]
+alias_name_source                           serviceaccount_uid
+bound_service_account_names                 [todolist-app]
+bound_service_account_namespace_selector    n/a
+bound_service_account_namespaces            [todolist]
+policies                                    [db-ro]
+token_bound_cidrs                           []
+token_explicit_max_ttl                      0s
+token_max_ttl                               0s
+token_no_default_policy                     false
+token_num_uses                              0
+token_period                                0s
+token_policies                              [db-ro]
+token_ttl                                   1h
+token_type                                  default
+ttl                                         1h
+
+# Certificats PKI
+Keys
+----
+27:58:3a:cb:be:08:28:82:aa:d8:41:a6:22:45:b5:26:f6:a5:83:40
+7e:61:e6:68:06:8b:dc:00:0b:57:0b:41:38:9f:a0:64:4b:48:af:ad

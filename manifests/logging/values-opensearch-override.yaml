@@ -1,0 +1,12 @@
+# Complète resources/values-opensearch.yaml pour le chart 3.x
+singleNode: true
+# "javaOpts" du fichier fourni n'est pas lu par le chart ; la bonne clé est opensearchJavaOpts
+opensearchJavaOpts: "-Xms512m -Xmx512m"
+extraEnvs:
+  # Sécurité désactivée dans opensearch.yml : ne pas lancer l'installeur de démo,
+  # qui exigerait un mot de passe admin
+  - name: DISABLE_INSTALL_DEMO_CONFIG
+    value: "true"
+resources:
+  requests: {cpu: 200m, memory: 1Gi}
+  limits: {cpu: "1", memory: 1536Mi}

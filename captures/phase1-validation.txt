@@ -1,0 +1,61 @@
+============================================================
+🗄️  Initialisation de la base de données
+============================================================
+
+🔌 Connexion à la base de données...
+   Host: postgres.db.svc.cluster.local:5432
+   Database: tpkubernetes
+   User: tpuser
+✅ Connexion réussie
+
+📋 Création de la table 'items'...
+✅ Table 'items' créée/vérifiée avec succès
+
+📊 Structure de la table 'items':
+   - id: integer (NOT NULL)
+   - title: text (NOT NULL)
+   - created_at: timestamp with time zone (NULL)
+
+📦 Nombre d'items dans la table: 0
+
+🎉 Initialisation de la base de données terminée avec succès!
+# Tests via le service frontend (nginx -> backend)
+{"status":"ready","service":"tp-kubernetes-backend"} [200]
+{"id":1,"title":"Premier item","created_at":"2026-12-30T22:02:25.571580+00:00"} [201]
+{"id":2,"title":"Second item","created_at":"2026-12-30T22:02:25.628605+00:00"} [201]
+[{"id":2,"title":"Second item","created_at":"2026-12-30T22:02:25.628605+00:00"},{"id":1,"title":"Premier item","created_at":"2026-12-30T22:02:25.571580+00:00"}] [200]
+{"status":"success","message":"Pod 'test-pod-1798668145' created successfully","pod_name":"test-pod-1798668145","namespace":"todolist","pod_uid":"6d83c89c-b403-4698-a9fc-628da98f0b86"} [200]
+# RBAC
+create pods: yes
+delete pods: no
+list pods: no
+NAME                            READY   STATUS              RESTARTS   AGE
+pod/backend-db949cd76-cj769     1/1     Running             0          4m21s
+pod/frontend-5c557c77d6-5j4vj   1/1     Running             0          4m21s
+pod/test-pod-1798668145         0/1     ContainerCreating   0          0s
+
+NAME               TYPE        CLUSTER-IP      EXTERNAL-IP   PORT(S)    AGE
+service/backend    ClusterIP   10.100.30.191   <none>        8000/TCP   4m21s
+service/frontend   ClusterIP   10.106.69.254   <none>        80/TCP     4m21s
+
+NAME                                      STATUS   SYNCED   AGE
+sealedsecret.bitnami.com/backend-secret            True     4m21s
+
+NAME                             TYPE                DATA   AGE
+secret/app-localhost-tls         kubernetes.io/tls   3      91s
+secret/app-localhost-vault-tls   kubernetes.io/tls   3      38s
+secret/backend-secret            Opaque              2      4m21s
+NAME                            READY   STATUS    RESTARTS   AGE
+pod/postgres-5bd875b6c6-f56gn   1/1     Running   0          3s
+
+NAME               TYPE        CLUSTER-IP       EXTERNAL-IP   PORT(S)    AGE
+service/postgres   ClusterIP   10.106.100.171   <none>        5432/TCP   4m21s
+
+NAME                                  STATUS   VOLUME                                     CAPACITY   ACCESS MODES   STORAGECLASS   VOLUMEATTRIBUTESCLASS   AGE
+persistentvolumeclaim/postgres-data   Bound    pvc-b56b71e7-0b18-4fd2-a7c1-c67877bc4228   1Gi        RWO            standard       <unset>                 4m22s
+
+NAME                                       STATUS   SYNCED   AGE
+sealedsecret.bitnami.com/postgres-secret            True     4m22s
+
+NAME                     TYPE     DATA   AGE
+secret/postgres-secret   Opaque   3      4m21s

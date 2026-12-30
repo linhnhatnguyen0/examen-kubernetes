@@ -1,0 +1,24 @@
+# Complète resources/values-fluentbit.yaml
+config:
+  service: |
+    [SERVICE]
+        Flush         1
+        Daemon        Off
+        Log_Level     info
+        HTTP_Server   On
+        HTTP_Listen   0.0.0.0
+        HTTP_Port     2020
+        # Requis par la readinessProbe du chart (/api/v2/health)
+        Health_Check  On
+        Parsers_File  /fluent-bit/etc/parsers.conf
+        Parsers_File  /fluent-bit/etc/custom_parsers.conf
+  inputs: |
+    [INPUT]
+        Name              tail
+        Path              /var/log/containers/*_todolist_*.log
+        # Le nœud utilise containerd : lignes au format CRI
+        multiline.parser  docker, cri
+        Tag               kube.*
+        DB                /var/log/flb_kube.db
+        Mem_Buf_Limit     50MB
+        Skip_Long_Lines   On
